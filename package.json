@@ -2,7 +2,7 @@
   "name": "my-app",
   "private": true,
   "version": "0.1.0",
-  "scripts": { "serve": "vue-cli-service serve", "build": "vue-cli-service build" },
+  "scripts": { "serve": "vue-cli-service serve --port 8080", "build": "vue-cli-service build" },
   "dependencies": {
     "core-js": "^3.37.0",
     "vue": "2.6.14",

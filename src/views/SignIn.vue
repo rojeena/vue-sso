@@ -18,7 +18,11 @@
 </template>
 
 <script>
-import { signIn, isLoggedIn } from '../auth/msal';
+import { signIn, isLoggedIn, exchangeIdTokenForSession } from '../auth/msal';
+import { getSignedInEmail } from '../auth/msal';
+
+const email = getSignedInEmail();
+console.log('Signed-in user email:', email);
 
 export default {
   name: 'SignIn',
@@ -28,7 +32,12 @@ export default {
       this.error = ''; this.loading = true;
       try {
         await signIn();
-        if (isLoggedIn()) this.$router.push({ name: 'Home' });
+        if (isLoggedIn()) {
+          const sessionToken = await exchangeIdTokenForSession();
+          // Save and use session token for all API calls:
+          localStorage.setItem('sessionToken', sessionToken);
+          this.$router.push({ name: 'Home' });
+        }
       } catch (e) {
         this.error = (e && (e.message || e.errorMessage)) || String(e);
       } finally {
